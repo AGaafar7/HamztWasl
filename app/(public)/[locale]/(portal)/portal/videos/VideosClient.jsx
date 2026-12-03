@@ -10,23 +10,25 @@ import { toggleFavoriteAction } from '@/app/actions/favorites'
 const LEVELS = ['novice', 'beginner', 'intermediate', 'advanced']
 const DIALECTS = ['msa', 'egyptian', 'levantine', 'gulf', 'darija']
 
-export default function VideosClient({ videos, initialFavorites }) {
+export default function VideosClient({
+  videos,
+  initialFavorites,
+  lockedTopic = null,   // when set, hide the topic filter and force this topic
+  heading = null,       // optional override of the page heading
+}) {
   const { t, lang } = useLanguage()
   const v = t.learn.videos
   const localePrefix = lang === 'en' ? '' : `/${lang}`
   const [levelFilter, setLevelFilter] = useState([])
   const [dialectFilter, setDialectFilter] = useState([])
-  const [topicFilter, setTopicFilter] = useState([])
+  const [topicFilter, setTopicFilter] = useState(lockedTopic ? [lockedTopic] : [])
   const [favorites, setFavorites] = useState(initialFavorites)
   const [, startTransition] = useTransition()
 
-  // Every distinct topic that actually appears on at least one video.
-  // Sorted for stable chip order. If the library has no topics yet,
-  // this is [] and the topic filter group is hidden entirely.
   const availableTopics = useMemo(() => {
     const set = new Set()
     for (const vid of videos) {
-      for (const t of vid.topics || []) set.add(t)
+      for (const tp of vid.topics || []) set.add(tp)
     }
     return [...set].sort()
   }, [videos])
@@ -59,29 +61,27 @@ export default function VideosClient({ videos, initialFavorites }) {
         dialectFilter.length === 0 || vid.dialects.some((d) => dialectFilter.includes(d))
       const topics = vid.topics || []
       const topicOk =
-        topicFilter.length === 0 || topics.some((tp) => topicFilter.includes(tp))
+        lockedTopic || topicFilter.length === 0 || topics.some((tp) => topicFilter.includes(tp))
       return levelOk && dialectOk && topicOk
     })
-  }, [videos, levelFilter, dialectFilter, topicFilter])
+  }, [videos, levelFilter, dialectFilter, topicFilter, lockedTopic])
 
   const hasFilters =
-    levelFilter.length > 0 || dialectFilter.length > 0 || topicFilter.length > 0
+    levelFilter.length > 0 || dialectFilter.length > 0 || (!lockedTopic && topicFilter.length > 0)
 
   const clearAll = () => {
     setLevelFilter([])
     setDialectFilter([])
-    setTopicFilter([])
+    if (!lockedTopic) setTopicFilter([])
   }
 
-  // Translate a topic id via i18n if we have a mapping; otherwise show
-  // the raw id. Safe for free-form instructor-entered topics.
   const topicLabel = (id) => v.topics?.[id] || id
 
   return (
     <section>
       <div className="section-head">
-        <span className="eyebrow">{v.title}</span>
-        <h1 className="page-title">{v.title}</h1>
+        <span className="eyebrow">{heading ? heading : v.title}</span>
+        <h1 className="page-title">{heading ? heading : v.title}</h1>
         <p>{v.lede}</p>
       </div>
 
@@ -118,7 +118,7 @@ export default function VideosClient({ videos, initialFavorites }) {
           </div>
         </div>
 
-        {availableTopics.length > 0 && (
+        {!lockedTopic && availableTopics.length > 0 && (
           <div className="filter-group">
             <span className="filter-label">{v.topic}</span>
             <div className="filter-chips">
@@ -147,38 +147,43 @@ export default function VideosClient({ videos, initialFavorites }) {
         <p className="portal-empty">{v.noResults}</p>
       ) : (
         <div className="video-grid">
-          {filtered.map((vid) => (
-            <Link
-              href={`${localePrefix}/portal/videos/${vid.id}`}
-              className="video-card"
-              key={vid.id}
-              style={{ backgroundImage: `url(${youtubeThumbnail(vid.youtubeId)})` }}
-            >
-              <div className="video-card-scrim" />
-              <button
-                type="button"
-                className={`fav-heart ${favorites.includes(vid.id) ? 'active' : ''}`}
-                onClick={(e) => {
-                  e.preventDefault()
-                  toggleFavorite(vid.id)
-                }}
-                aria-label="favorite"
+          {filtered.map((vid) => {
+            const thumb = youtubeThumbnail(vid.youtubeId)
+            return (
+              <Link
+                href={`${localePrefix}/portal/videos/${vid.id}`}
+                className="video-card"
+                key={vid.id}
+                style={
+                  thumb
+                    ? { backgroundImage: `url(${thumb})` }
+                    : { background: 'linear-gradient(135deg, var(--navy-2), var(--navy))' }
+                }
               >
-                ♥
-              </button>
-              <div className="video-card-body">
-                <h3>{gloss(vid.title, lang)}</h3>
-                <div className="video-tags">
-                  {vid.dialects.map((d) => (
-                    <span className="tag" key={d}>
-                      {v[d]}
-                    </span>
-                  ))}
-                  <span className="tag tag-level">{v[vid.level]}</span>
+                <div className="video-card-scrim" />
+                <button
+                  type="button"
+                  className={`fav-heart ${favorites.includes(vid.id) ? 'active' : ''}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    toggleFavorite(vid.id)
+                  }}
+                  aria-label="favorite"
+                >
+                  ♥
+                </button>
+                <div className="video-card-body">
+                  <h3>{gloss(vid.title, lang)}</h3>
+                  <div className="video-tags">
+                    {vid.dialects.map((d) => (
+                      <span className="tag" key={d}>{v[d]}</span>
+                    ))}
+                    <span className="tag tag-level">{v[vid.level]}</span>
+                  </div>
                 </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            )
+          })}
         </div>
       )}
     </section>

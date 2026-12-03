@@ -16,6 +16,7 @@ const DOUBLE_CLICK_WINDOW_MS = 280
 export default function VideoDetailClient({ video, moreVideos }) {
   const router = useRouter()
   const { t, lang } = useLanguage()
+  const isInstagram = !!video.instagramId
   const vd = t.learn.videoDetail
   const vLabels = t.learn.videos
   const localePrefix = lang === 'en' ? '' : `/${lang}`
@@ -26,7 +27,7 @@ export default function VideoDetailClient({ video, moreVideos }) {
   const [examplesLoading, setExamplesLoading] = useState(false)
   const clickTimerRef = useRef(null)
 
-  const { mountRef, currentTime } = useYouTubePlayer(video.youtubeId)
+  const { mountRef, currentTime } = useYouTubePlayer(video.youtubeId || '')
 
   const [activeLineIndex, setActiveLineIndex] = useState(null)
   useEffect(() => {
@@ -131,10 +132,36 @@ export default function VideoDetailClient({ video, moreVideos }) {
       </div>
 
       <div className="video-embed">
-        <div ref={mountRef} />
+        {video.youtubeId && <div ref={mountRef} />}
+        {video.instagramId && (
+          <iframe
+            src={`https://www.instagram.com/reel/${video.instagramId}/embed`}
+            title={gloss(video.title, lang)}
+            frameBorder="0"
+            scrolling="no"
+            allowTransparency="true"
+            style={{
+              width: '100%',
+              height: '100%',
+              maxWidth: '440px',
+              margin: '0 auto',
+              display: 'block',
+            }}
+          />
+        )}
       </div>
-      <a className="watch-on-youtube" href={video.watchUrl} target="_blank" rel="noreferrer">
-        Watch on YouTube ↗
+
+      <a
+        className="watch-on-youtube"
+        href={
+          video.youtubeId
+            ? video.watchUrl
+            : `https://www.instagram.com/reel/${video.instagramId}`
+        }
+        target="_blank"
+        rel="noreferrer"
+      >
+        Watch on {video.youtubeId ? 'YouTube' : 'Instagram'} ↗
       </a>
 
       <div className="now-caption">
