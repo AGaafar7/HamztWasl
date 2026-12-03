@@ -1,7 +1,7 @@
 import { requireUser } from '@/lib/supabase/server'
 import { fetchVideosByTopic, fetchOtherVideos } from '@/lib/queries/videos'
 import { fetchFavoriteVideoIds } from '@/lib/queries/user'
-import VideosClient from '../../videos/VideosClient'
+import VideosClient from '../videos/VideosClient'
 
 export default async function CulturePage() {
     await requireUser()
