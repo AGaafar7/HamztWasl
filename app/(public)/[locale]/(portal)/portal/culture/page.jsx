@@ -1,21 +1,21 @@
 import { requireUser } from '@/lib/supabase/server'
-import { fetchVideosByTopic, fetchOtherVideos } from '@/lib/queries/videos'
+import { fetchCultureVideos, fetchCultureArticles } from '@/lib/queries/culture'
 import { fetchFavoriteVideoIds } from '@/lib/queries/user'
-import VideosClient from '../videos/VideosClient'
+import CultureClient from './CultureClient'
 
 export default async function CulturePage() {
     await requireUser()
-    const [videos, favorites] = await Promise.all([
-        fetchVideosByTopic('culture'),
+    const [videos, articles, favorites] = await Promise.all([
+        fetchCultureVideos(),
+        fetchCultureArticles(),
         fetchFavoriteVideoIds(),
     ])
 
     return (
-        <VideosClient
+        <CultureClient
             videos={videos}
+            articles={articles}
             initialFavorites={favorites}
-            lockedTopic="culture"
-            heading="Culture & Media"
         />
     )
 }

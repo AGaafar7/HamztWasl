@@ -5453,3 +5453,227 @@ padding: 24px 22px 22px;
   background: rgba(255, 255, 255, 0.1);
   border-color: #fff;
 }
+
+/* ---------------- Culture page: tabs + sections ---------------- */
+.culture-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.culture-tab {
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--navy-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.culture-tab:hover {
+  border-color: var(--navy);
+}
+
+.culture-tab.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.culture-section {
+  margin-bottom: 48px;
+}
+
+.culture-section-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gold-ink);
+  margin-bottom: 20px;
+}
+
+.culture-video-filters {
+  margin-bottom: 24px;
+}
+
+/* ---------------- Article cards ---------------- */
+.article-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.article-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.article-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 14px 28px -18px rgba(14, 42, 71, 0.28);
+  transform: translateY(-1px);
+}
+
+.article-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  line-height: 1;
+  padding-top: 4px;
+}
+
+.article-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.article-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--navy-ink);
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.article-excerpt {
+  font-size: 14px;
+  color: var(--grey);
+  line-height: 1.6;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.article-meta {
+  display: flex;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--grey);
+  flex-wrap: wrap;
+}
+
+.article-go {
+  font-size: 20px;
+  color: var(--grey);
+  flex-shrink: 0;
+  padding-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .article-card {
+    padding: 18px;
+  }
+
+  .article-icon {
+    font-size: 20px;
+  }
+
+  .article-title {
+    font-size: 15.5px;
+  }
+}
+
+/* ---------------- Article reader ---------------- */
+.article-reader {
+  max-width: 720px;
+}
+
+.article-reader-head {
+  margin: 16px 0 40px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.article-reader-title {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--navy-ink);
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+.article-reader-excerpt {
+  font-size: 16.5px;
+  color: var(--grey-dark);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.article-reader-meta {
+  display: flex;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--grey);
+  flex-wrap: wrap;
+}
+
+.article-reader-meta strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--navy-ink);
+}
+
+.article-reader-body {
+  font-family: var(--font-arabic);
+  font-size: 19px;
+  line-height: 2.05;
+  color: var(--grey-dark);
+  white-space: pre-wrap;
+}
+
+.article-reader-body p {
+  margin-bottom: 22px;
+}
+
+.article-reader-body p:last-child {
+  margin-bottom: 0;
+}
+
+.article-reader-foot {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.article-reader-foot p {
+  font-size: 13.5px;
+  color: var(--grey);
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .article-reader-title {
+    font-size: 26px;
+  }
+
+  .article-reader-body {
+    font-size: 17px;
+    line-height: 1.95;
+  }
+
+  .article-reader-meta {
+    font-size: 12.5px;
+  }
+}
