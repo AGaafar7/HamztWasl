@@ -1,14 +1,11 @@
 'use client'
 
-import { useMemo, useState, useTransition } from 'react'
+import { useState, useTransition } from 'react'
 import Link from 'next/link'
 import { useLanguage } from '@/i18n/LanguageContext.jsx'
 import { gloss } from '@/i18n/gloss.js'
 import { youtubeThumbnail } from '@/lib/youtube.js'
 import { toggleFavoriteAction } from '@/app/actions/favorites'
-
-const LEVELS = ['novice', 'beginner', 'intermediate', 'advanced']
-const DIALECTS = ['msa', 'egyptian', 'levantine', 'gulf', 'darija']
 
 export default function CultureClient({ videos, articles, initialFavorites }) {
     const { t, lang } = useLanguage()
@@ -17,14 +14,8 @@ export default function CultureClient({ videos, articles, initialFavorites }) {
     const localePrefix = lang === 'en' ? '' : `/${lang}`
 
     const [tab, setTab] = useState('all') // 'all' | 'videos' | 'articles'
-    const [levelFilter, setLevelFilter] = useState([])
-    const [dialectFilter, setDialectFilter] = useState([])
     const [favorites, setFavorites] = useState(initialFavorites)
     const [, startTransition] = useTransition()
-
-    const toggleList = (list, setList, value) => {
-        setList(list.includes(value) ? list.filter((x) => x !== value) : [...list, value])
-    }
 
     const toggleFavorite = (id) => {
         const wasFavorited = favorites.includes(id)
@@ -43,23 +34,8 @@ export default function CultureClient({ videos, articles, initialFavorites }) {
         })
     }
 
-    const filteredVideos = useMemo(() => {
-        return videos.filter((vid) => {
-            const levelOk = levelFilter.length === 0 || levelFilter.includes(vid.level)
-            const dialectOk =
-                dialectFilter.length === 0 || vid.dialects.some((d) => dialectFilter.includes(d))
-            return levelOk && dialectOk
-        })
-    }, [videos, levelFilter, dialectFilter])
-
     const showVideos = tab === 'all' || tab === 'videos'
     const showArticles = tab === 'all' || tab === 'articles'
-    const hasVideoFilters = levelFilter.length > 0 || dialectFilter.length > 0
-
-    const clearFilters = () => {
-        setLevelFilter([])
-        setDialectFilter([])
-    }
 
     return (
         <section>
@@ -89,51 +65,11 @@ export default function CultureClient({ videos, articles, initialFavorites }) {
                 <div className="culture-section">
                     {tab === 'all' && <h2 className="culture-section-title">{c.videosHeading}</h2>}
 
-                    <div className="filter-bar culture-video-filters">
-                        <div className="filter-group">
-                            <span className="filter-label">{v.difficulty}</span>
-                            <div className="filter-chips">
-                                {LEVELS.map((lvl) => (
-                                    <button
-                                        key={lvl}
-                                        type="button"
-                                        className={`chip ${levelFilter.includes(lvl) ? 'active' : ''}`}
-                                        onClick={() => toggleList(levelFilter, setLevelFilter, lvl)}
-                                    >
-                                        {v[lvl]}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="filter-group">
-                            <span className="filter-label">{v.dialect}</span>
-                            <div className="filter-chips">
-                                {DIALECTS.map((d) => (
-                                    <button
-                                        key={d}
-                                        type="button"
-                                        className={`chip ${dialectFilter.includes(d) ? 'active' : ''}`}
-                                        onClick={() => toggleList(dialectFilter, setDialectFilter, d)}
-                                    >
-                                        {v[d]}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-
-                        {hasVideoFilters && (
-                            <button type="button" className="filter-clear" onClick={clearFilters}>
-                                {v.clearFilters}
-                            </button>
-                        )}
-                    </div>
-
-                    {filteredVideos.length === 0 ? (
+                    {videos.length === 0 ? (
                         <p className="portal-empty">{c.noVideos}</p>
                     ) : (
                         <div className="video-grid">
-                            {filteredVideos.map((vid) => {
+                            {videos.map((vid) => {
                                 const thumb = youtubeThumbnail(vid.youtubeId)
                                 return (
                                     <Link

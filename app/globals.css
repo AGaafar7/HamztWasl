@@ -5496,13 +5496,9 @@ padding: 24px 22px 22px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--gold-ink);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  /* Reduced from 20px */
 }
-
-.culture-video-filters {
-  margin-bottom: 24px;
-}
-
 /* ---------------- Article cards ---------------- */
 .article-list {
   display: flex;
