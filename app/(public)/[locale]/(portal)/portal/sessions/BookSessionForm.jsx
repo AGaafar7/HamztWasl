@@ -18,7 +18,6 @@ export default function BookSessionForm({ instructors }) {
             return
         }
 
-        // Combine date and time into an ISO string
         const scheduledAt = new Date(`${date}T${time}`).toISOString()
 
         setBusy(true)
@@ -28,7 +27,6 @@ export default function BookSessionForm({ instructors }) {
                 scheduledAt,
                 durationMin: 30,
             })
-            // Reset form
             setDate('')
             setTime('')
         } catch (err) {
@@ -47,13 +45,17 @@ export default function BookSessionForm({ instructors }) {
     }
 
     return (
-        <div className="instructor-form-inline">
-            <h2 style={{ fontSize: 18, marginBottom: 16 }}>Book a new session</h2>
-            <form onSubmit={onSubmit} className="instructor-form-row">
-                <div className="form-group">
+        <div className="session-booking-card">
+            <div className="session-booking-head">
+                <h2>Book a new session</h2>
+                <p>30 minutes, 1-on-1 video call with an instructor.</p>
+            </div>
+
+            <form onSubmit={onSubmit} className="session-booking-form">
+                <div className="session-field session-field-instructor">
                     <label className="form-label">Instructor</label>
                     <select
-                        className="form-input"
+                        className="form-input session-select"
                         value={instructorId}
                         onChange={(e) => setInstructorId(e.target.value)}
                     >
@@ -65,7 +67,7 @@ export default function BookSessionForm({ instructors }) {
                     </select>
                 </div>
 
-                <div className="form-group">
+                <div className="session-field">
                     <label className="form-label">Date</label>
                     <input
                         type="date"
@@ -75,7 +77,7 @@ export default function BookSessionForm({ instructors }) {
                     />
                 </div>
 
-                <div className="form-group">
+                <div className="session-field">
                     <label className="form-label">Time</label>
                     <input
                         type="time"
@@ -85,18 +87,18 @@ export default function BookSessionForm({ instructors }) {
                     />
                 </div>
 
-                <div className="form-group" style={{ justifyContent: 'flex-end', display: 'flex' }}>
+                <div className="session-field session-field-submit">
                     <button
                         type="submit"
                         className="btn btn-primary"
                         disabled={busy}
-                        style={{ width: '100%' }}
                     >
                         {busy ? 'Booking…' : 'Book Session'}
                     </button>
                 </div>
             </form>
-            {error && <p className="form-error" style={{ marginTop: 12 }}>{error}</p>}
+
+            {error && <p className="form-error" style={{ marginTop: 14 }}>{error}</p>}
         </div>
     )
 }

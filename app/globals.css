@@ -7748,3 +7748,111 @@ html[dir="rtl"] .letter-card::after {
     font-size: 12.5px;
   }
 }
+
+/* ---------------- Private Session booking card ---------------- */
+.session-booking-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px 30px;
+  margin-bottom: 40px;
+  box-shadow: 0 12px 28px -22px rgba(14, 42, 71, 0.25);
+}
+
+.session-booking-head {
+  margin-bottom: 22px;
+}
+
+.session-booking-head h2 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy-ink);
+  margin-bottom: 4px;
+}
+
+.session-booking-head p {
+  font-size: 13.5px;
+  color: var(--grey);
+  margin: 0;
+}
+
+.session-booking-form {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.session-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.session-field .form-label {
+  margin-bottom: 7px;
+}
+
+.session-field .form-input {
+  height: 46px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+}
+
+/* Style the native select so it matches the rest */
+.session-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236E7480' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  color: var(--navy-ink);
+  background-color: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+}
+
+.session-select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(196, 149, 46, 0.18);
+}
+
+.session-field-submit .btn {
+  height: 46px;
+  padding: 0 26px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Responsive: stack on tablet/mobile */
+@media (max-width: 900px) {
+  .session-booking-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .session-field-instructor,
+  .session-field-submit {
+    grid-column: 1 / -1;
+  }
+
+  .session-field-submit .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .session-booking-card {
+    padding: 22px 20px;
+  }
+
+  .session-booking-form {
+    grid-template-columns: 1fr;
+  }
+}
