@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@google/genai": "^2.22.0",
+    "@jitsi/react-sdk": "^1.4.4",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.116.0",
     "harfbuzzjs": "^0.3.6",

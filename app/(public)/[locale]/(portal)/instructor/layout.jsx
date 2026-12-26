@@ -11,6 +11,7 @@ const NAV = [
    { href: '/instructor/videos', label: 'Videos', icon: '🎬' },
   { href: '/instructor/earnings', label: 'Earnings', icon: '💰' },
   { href: '/instructor/lessons', label: 'Lessons', icon: '📝' },
+  { href: '/instructor/sessions', label: 'Sessions', icon: '📅' },
 ]
 
 export default function InstructorLayout({ children }) {

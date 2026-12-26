@@ -40,6 +40,9 @@ export default function PortalLayout({ children }) {
           <Link href={`${localePrefix}/portal/billing`} className={linkClass(`${localePrefix}/portal/billing`)}>
             <span className="sidebar-dot" /> {t.portal.billing}
           </Link>
+          <Link href={`${localePrefix}/portal/sessions`} className={linkClass(`${localePrefix}/portal/sessions`)}>
+            <span className="sidebar-dot" /> {s.sessions}
+          </Link>
         </div>
 
         <div className="sidebar-group">
