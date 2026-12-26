@@ -5550,6 +5550,7 @@ padding: 24px 22px 22px;
   line-height: 1.6;
   margin-bottom: 10px;
   display: -webkit-box;
+  line-clamp: 2;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
